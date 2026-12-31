@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Loro family access</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         max-width: 480px; margin: 0 auto; padding: 56px 20px; color: #191430; background: #f6f5fb; text-align: center; }
+  h1 { font-size: 28px; line-height: 1.25; }
+  a.go { display: block; margin: 28px 0; padding: 16px 20px; border-radius: 16px; background: #5b4cff; color: #fff; font-weight: 600; text-decoration: none; }
+  .muted { color: #635e7e; font-size: 16px; }
+  @media (prefers-color-scheme: dark) { body { color: #f3f1ff; background: #0e0d18; } .muted { color: #b5b0cf; } .muted a { color: #8e86ff; } }
+</style>
+</head>
+<body>
+<h1 id="t">Loro family access</h1>
+<p id="b"></p>
+<a class="go" id="go" hidden></a>
+<p class="muted" id="n"></p>
+<script>
+// The code is after '#', so it stays on this phone: browsers never send it to the web server.
+var T = {
+  en: ["Loro family access", "Open Loro to switch on Premium on this phone.", "Open in Loro", "You need the Loro app for Android, version 1.6.9 or later. The code works for 15 minutes.", "This code is incomplete. Ask your relative to show it again."],
+  es: ["Acceso familiar de Loro", "Abre Loro para activar Premium en este teléfono.", "Abrir en Loro", "Necesitas la app Loro para Android, versión 1.6.9 o posterior. El código funciona durante 15 minutos.", "Este código está incompleto. Pide a tu familiar que lo muestre otra vez."],
+  fr: ["Accès famille Loro", "Ouvrez Loro pour activer Premium sur ce téléphone.", "Ouvrir dans Loro", "Il faut l’app Loro pour Android, version 1.6.9 ou plus récente. Le code fonctionne 15 minutes.", "Ce code est incomplet. Demandez à votre proche de l’afficher à nouveau."],
+  de: ["Loro Familienzugang", "Öffne Loro, um Premium auf diesem Handy freizuschalten.", "In Loro öffnen", "Du brauchst die Loro-App für Android ab Version 1.6.9. Der Code gilt 15 Minuten.", "Dieser Code ist unvollständig. Lass ihn dir noch einmal zeigen."],
+  it: ["Accesso famiglia Loro", "Apri Loro per attivare Premium su questo telefono.", "Apri in Loro", "Serve l’app Loro per Android, versione 1.6.9 o successiva. Il codice funziona per 15 minuti.", "Questo codice è incompleto. Chiedi di mostrarlo di nuovo."],
+  pt: ["Acesso familiar Loro", "Abre o Loro para ativar o Premium neste telefone.", "Abrir no Loro", "Precisas da app Loro para Android, versão 1.6.9 ou posterior. O código funciona durante 15 minutos.", "Este código está incompleto. Pede para o mostrarem outra vez."]
+};
+var l = (navigator.language || "en").slice(0, 2), s = T[l] || T.en, $ = function (i) { return document.getElementById(i); };
+document.documentElement.lang = T[l] ? l : "en";
+document.title = $("t").textContent = s[0];
+var code = location.hash.slice(1), store = "https://play.google.com/store/apps/details?id=com.lastoneparis.loro";
+if (/^[A-Za-z0-9_-]{100,4000}$/.test(code)) {
+  $("b").textContent = s[1]; $("go").textContent = s[2]; $("go").hidden = false;
+  $("go").href = "intent://family?d=" + code + "#Intent;scheme=loro;package=com.lastoneparis.loro;S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+} else { $("b").textContent = s[4]; }
+$("n").textContent = s[3];
+</script>
+</body>
+</html>
